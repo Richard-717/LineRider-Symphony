@@ -1,10 +1,24 @@
 # LineRider Symphony
 
+简体中文 · [English](README.en.md) · [本地渲染与物理验证](docs/preview.md)
+
 和 AI 一起用 Line Rider 做音乐可视化 · 以久石让《人生的旋转木马》为例
 
 [下载完整影片](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4)（04:37，217 MB） · [查看双人轨道](examples/merry-go-round-of-life/track.json) · [打开 Line Rider](https://www.linerider.com/)
 
-![两条轨迹在夜空中交汇](assets/preview.gif)
+[![尾声中两名骑手跟随琶音起伏，绕过双环后在旗边停下](assets/ending.gif)](assets/coda.mp4)
+
+**尾声 04:25–04:37** · 上方动图无声。[带原声的 12 秒片段](assets/coda.mp4)（约 1.3 MB）
+
+想先跑个例子？安装 Node.js 18+ 和带 libx264 的 FFmpeg，在仓库根目录执行下面这行命令。它会把前两秒的实测姿态画成上下两条滑道，方便逐帧检查落地。
+
+```sh
+node src/render.cjs examples/opening.json opening.mp4
+```
+
+[如何换上自己的录音、修改轨道并重新模拟](docs/preview.md)
+
+![片头的两条轨迹在夜空中交汇](assets/preview.gif)
 
 想让雪橇在钢琴响起的那一刻落地，应该从哪里开始画？
 
@@ -176,6 +190,6 @@ node src/overview.cjs > overview.svg
 
 **修改轨道后，旧时间表不会自动更新。** 请重新试跑并记录接触帧。时间脚本读取已有记录，不能替你模拟新轨道。原作测试里的线条数和区间数也只适用于原作。
 
-[物理审计](src/audit.cjs)和[尾声搜索](src/coda-search.cjs)需要额外的物理引擎适配器。当前仓库未附该适配器、独立音轨、乐谱和后期渲染环境。导入 JSON 可以练习轨道动作，成片里的夜景、动态谱面和配乐需要另行制作。
+[物理审计](src/audit.cjs)可以使用仓库里的[适配器](src/adapter.cjs)，需要另备匹配版本的本地引擎。[尾声搜索](src/coda-search.cjs)依赖另一套逐步模拟接口，暂未提供。这里的渲染器用于看动作和卡点。原片的夜景、动态谱面工程、独立录音及乐谱未随代码分发。
 
 </details>
