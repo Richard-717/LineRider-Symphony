@@ -8,7 +8,7 @@ The riders take turns jumping and landing to the three-beat pulse of the waltz. 
 
 [Full film · 4:37 · 217 MB](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4) · [Two-rider track](examples/merry-go-round-of-life/track.json) · [Line Rider](https://www.linerider.com/)
 
-[![Two riders trace an arpeggio and loop into the final chord](assets/ending.gif)](assets/coda.mp4)
+[![Two riders trace an arpeggio and loop into the final chord](assets/coda-hd.webp)](assets/coda.mp4)
 
 The animation above is silent. [Get the last 12 seconds with piano audio](assets/coda.mp4) (1.3 MB).
 
@@ -22,7 +22,7 @@ node src/render.cjs examples/opening.json opening.mp4
 
 The resulting split-screen sketch uses 80 recorded frames. [Add your own audio or simulate an edited track](docs/preview.md).
 
-![The opening duet](assets/preview.gif)
+![The riders trade landings at 00:59](assets/duet.webp)
 
 ## 1. Hear the handoff
 

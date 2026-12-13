@@ -8,7 +8,7 @@ LineRider Symphony 是我用 Line Rider 为久石让的《人生的旋转木马�
 
 [下载完整影片](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4)（04:37，217 MB） · [查看双人轨道](examples/merry-go-round-of-life/track.json) · [打开 Line Rider](https://www.linerider.com/)
 
-[![尾声中两名骑手跟随琶音起伏，绕过双环后在旗边停下](assets/ending.gif)](assets/coda.mp4)
+[![尾声中两名骑手跟随琶音起伏，绕过双环后在旗边停下](assets/coda-hd.webp)](assets/coda.mp4)
 
 **尾声 04:25–04:37** · 上方动图无声。[带原声的 12 秒片段](assets/coda.mp4)（约 1.3 MB）
 
@@ -22,7 +22,7 @@ node src/render.cjs examples/opening.json opening.mp4
 
 [如何换上自己的录音、修改轨道并重新模拟](docs/preview.md)
 
-![片头的两条轨迹在夜空中交汇](assets/preview.gif)
+![00:59 起，金色和青色骑手交替落地](assets/duet.webp)
 
 ## 先准备一个能和 AI 反复试跑的小项目
 
