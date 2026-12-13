@@ -2,9 +2,9 @@
 
 简体中文 · [English](README.en.md) · [本地渲染与物理验证](docs/preview.md)
 
-《LineRider Symphony》是用 Line Rider 制作的双人音乐可视化作品，配乐选自久石让为《哈尔的移动城堡》创作的《人生的旋转木马》钢琴版。
+LineRider Symphony 是我用 Line Rider 为久石让的《人生的旋转木马》制作的音乐可视化短片。曲子来自电影《哈尔的移动城堡》，这里选用的是钢琴独奏版。
 
-两名骑手随着圆舞曲的三拍子交替起跳、落地。到了尾声，金色骑手跟着一串琶音起伏，最后两人同时绕过回环，停在终点旗旁。画面上方的五线谱会随演奏亮起，方便对照旋律和动作。
+两名骑手随着圆舞曲的三拍子交替起跳、落地。到了尾声，金色骑手跟着一串琶音起伏，最后两人各自绕上一圈，停在终点旗旁。画面上方的五线谱会随演奏亮起，方便对照旋律和动作。
 
 [下载完整影片](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4)（04:37，217 MB） · [查看双人轨道](examples/merry-go-round-of-life/track.json) · [打开 Line Rider](https://www.linerider.com/)
 
