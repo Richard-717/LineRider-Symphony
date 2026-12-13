@@ -1,0 +1,8 @@
+beam*.json
+*.mp4
+*.mid
+*.pdf
+.env*
+.DS_Store
+node_modules/
+overview.svg
