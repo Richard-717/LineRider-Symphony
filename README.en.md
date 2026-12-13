@@ -2,7 +2,9 @@
 
 [简体中文](README.md) · English · [Render your first clip](docs/preview.md)
 
-Two sleds play a piano waltz. A Line Rider study of Joe Hisaishi’s *Merry-Go-Round of Life* from *Howl’s Moving Castle*.
+LineRider Symphony is a two-rider animation set to a piano arrangement of Joe Hisaishi’s *Merry-Go-Round of Life* from *Howl’s Moving Castle*.
+
+The riders take turns jumping and landing to the three-beat pulse of the waltz. In the coda, the gold rider follows the rise and fall of an arpeggio before both riders loop in unison and come to rest at the flags. The score lights up above them as each note sounds.
 
 [Full film · 4:37 · 217 MB](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4) · [Two-rider track](examples/merry-go-round-of-life/track.json) · [Line Rider](https://www.linerider.com/)
 
@@ -11,10 +13,6 @@ Two sleds play a piano waltz. A Line Rider study of Joe Hisaishi’s *Merry-Go-R
 The animation above is silent. [Get the last 12 seconds with piano audio](assets/coda.mp4) (1.3 MB).
 
 ## Try the first two seconds
-
-Where would you draw a slope if a sled had to land exactly when the piano starts?
-
-Pick the landing frame first. Let the rider fly, pause on that frame, then draw a short line where the sled will touch down. The opening gives you two chances to try this in quick succession.
 
 With Node.js 18+ and FFmpeg with libx264, run this from the repository root.
 
@@ -44,6 +42,8 @@ For your own piece, choose a recording you may use and a matching score. If you 
 > **Try with an AI assistant.** Read the first two bars. List pitch, written duration and measured onset for the first four right-hand notes. Leave anything you cannot verify blank. Use frame 48 for the first attack and round each offset to the nearest frame at 40 fps. Keep the proposed rider assignments in a separate column.
 
 ## 2. Move a landing by one frame
+
+Choose a landing frame from the music. Let the sled fly, pause on that frame and draw a short rail under it.
 
 Save this as jump.cjs in the repository root. Run it once in a clean directory with the project files in place.
 
