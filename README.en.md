@@ -31,3 +31,9 @@ Watch the next two jumps. The riders take off almost together. Teal lands first,
 - [Choreograph your first jump with AI](docs/tutorial.en.md) · Start with two notes, sample prompts and measured landings.
 - [Render a two-second preview](docs/preview.md) · The recorded poses are enough for a simple animation. Simulating edits requires a compatible local engine.
 - [Explore the flight chart](assets/flights.svg) · See where the riders fly together and where their landings diverge.
+
+## License
+
+The original code in this project, including the code in `src/` and `tests/`, is available under the [MIT License](LICENSE). Keep the copyright and permission notices in all copies or substantial portions of the software.
+
+This MIT license excludes music, recordings, sheet music, the full film, clips, animations and other visual assets, example tracks and motion data. The Line Rider engine and other third-party materials remain the property of their respective rights holders. Check the applicable permissions before reusing these materials.
