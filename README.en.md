@@ -1,36 +1,56 @@
 # LineRider Symphony
 
-[简体中文](README.md) · English
+[简体中文](README.md) · English　|　[Track](examples/merry-go-round-of-life/track.json) · [AI walkthrough](docs/tutorial.en.md)
 
-**I worked with AI to choreograph a Line Rider duet to Joe Hisaishi’s *Merry-Go-Round of Life*.**
+I worked with AI to choreograph a [Line Rider](https://www.linerider.com/) duet to Joe Hisaishi’s *Merry-Go-Round of Life*.
 
-[Full film · 4:37](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4) · [12-second clip with sound](assets/coda.mp4) · [Two-rider track](examples/merry-go-round-of-life/track.json) · [AI walkthrough](docs/tutorial.en.md)
+**[Film · 4:37](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4)** · [Watch 12 seconds with sound](assets/coda.mp4)
 
-[![The riders follow an arpeggio into a pair of loops](assets/coda-hd.webp)](assets/coda.mp4)
+![Two sleds cross paths over the city, trade landings and glide through separate loops](assets/duet.webp)
 
-## About the film
+*00:59 · Teal lands 0.3 seconds before gold. One jump later, gold is 0.2 seconds ahead.*
 
-This started as an assignment for a Western music appreciation class. Our teacher asked us to use a score to show how sound moves and what patterns it follows. I chose a solo piano arrangement of the theme from *Howl’s Moving Castle*. I wanted to see how much of the waltz you could hear just by watching two sleds take off and land.
+This was my project for a Western music appreciation class. Our teacher asked us to use a score to show how sound moves and what patterns it follows. I chose a solo piano arrangement of the theme from *Howl’s Moving Castle*.
 
-I worked with GPT-6.2 Sol and GPT-6.3 Astra to read the score, choreograph the rides, write code and render the film. I chose which notes deserved a jump, watched each run with the music and decided where to redraw the track.
+I gave the sleds a one-second head start. The piano comes in as the gold sled lands. Nine frames later, teal catches the second note. The pianist plays both notes with the right hand. I wanted the riders to share that line.
 
-Watch the next two jumps. The riders take off almost together. Teal lands first, then gold. On the next jump, gold lands first.
+## Two phrases, one staff
 
-![The riders take turns landing first at 00:59](assets/duet.webp)
+The first time through the waltz theme, the right hand holds a B♭ for three beats. When the tune returns at **03:46**, six notes tumble down in the space of those same three beats.
 
-## How we made it
+I wanted you to be able to see the phrase you’d heard three and a half minutes earlier. I tried putting a third rider on the old track. There was too much to follow, so I replaced that rider with a small green ring.
 
-**Reading the score.** I asked AI to gather existing analyses and performers’ interpretations for context. We then compared the score with MIDI from the same arrangement to trace changes in the theme. A sustained B♭ in bar 10 gives way to six descending notes in bar 159. The film overlays the two phrases on one staff so you can see the difference.
+![In bar 159 a green ring follows the earlier phrase while the sled descends. A dotted line shows the gap between them.](assets/guide/variation.png)
 
-**Drawing the track.** I picked landing times from the music. AI wrote code to generate candidate slopes and test them in the [Line Rider](https://www.linerider.com/) physics engine. The first two notes are only 0.22 seconds apart. We split them between the riders, who land on simulation frames 48 and 57.
+*Bars 10 and 159, aligned by beat. On the staff, one long note gives way to six short ones. Below, the sled pulls away from the ring.*
 
-**Revising the ride.** The first cut of the coda hit the beats, but the ride felt flat against the piano arpeggio. I kept the double loop and asked AI to recalculate the approach. In the clip at the top, the gold rider climbs, dips and climbs higher still.
+## Redrawing 2.25 seconds
 
-## Make your own
+After watching one cut all the way through, I wanted to keep the two loops at the end. The trouble was the arpeggio leading up to them. Listen at **04:27**. The piano climbs, dips, then climbs much higher. In the early cut you could barely see the dip.
 
-- [Choreograph your first jump with AI](docs/tutorial.en.md) · Start with two notes, sample prompts and measured landings.
-- [Render a two-second preview](docs/preview.md) · The recorded poses are enough for a simple animation. Simulating edits requires a compatible local engine.
-- [Explore the flight chart](assets/flights.svg) · See where the riders fly together and where their landings diverge.
+I kept the teal track and both loops, and asked AI to recalculate the slopes under the gold sled. When I overlaid the runs, **all four contacts lined up to the frame**. Between E5 and F4, the sled dropped more than three times as far.
+
+![Over 2.25 seconds the final run climbs higher and dips farther than the draft. The gold sled touches down at the same four times in both runs.](assets/guide/coda-traces.svg)
+
+*The gold sled’s height relative to its starting point, sampled at 40 fps. Dots mark contact with the track.*
+
+[![The riders crest their loops together and come to rest at the flags](assets/coda-hd.webp)](assets/coda.mp4)
+
+[Hear the last 12 seconds](assets/coda.mp4) · The final chord rolls up from the bass. Both riders reach the tops of their loops on its highest note.
+
+## Making the film
+
+I asked GPT-6.2 Sol and GPT-6.3 Astra to help me find analyses and performers’ interpretations of the piece. Then I listened phrase by phrase with the score and matching MIDI, picking out the notes I wanted to give the riders.
+
+AI helped me write code to generate slopes and test them in Line Rider’s physics engine. After a change, I watched the next few jumps too. A small edit could fix one landing and change the speed coming out of a curve just enough to miss the next beat.
+
+Both riders travel the full length of the piece in one continuous simulation. I used the simulation and the score to render the camera moves, the night sky and the animated notation separately. Import the [track file](examples/merry-go-round-of-life/track.json) into Line Rider to see the choreography on its own.
+
+- [Build the first jump with AI](docs/tutorial.en.md) · Move one rail to land a frame earlier or later.
+- [Render a two-second preview](docs/preview.md) · Start with 80 recorded frames. Simulating edits requires a compatible local engine.
+- [Read the flight chart](assets/flights.svg) · Look for overlapping flights to see when both riders are in the air.
+
+Piano transcription and MIDI by musescore_guyze, via [Ichigo’s Sheet Music](https://ichigos.com/sheets/h). The track search draws on [Bosh by zz85](https://github.com/zz85/midiviz/tree/gh-pages/bosh).
 
 ## License
 
