@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="296" viewBox="0 0 880 296" role="img" aria-labelledby="title desc">
+  <title id="title">Echo · 3/4 · 100 bpm</title>
+  <desc id="desc">C E G, D F A, C E G, then a sustained C. A leads, B leads, A leads, then both land on the last C. Times refer to the recording.</desc>
+  <rect width="880" height="296" rx="14" fill="#0d1a31"/>
+  <g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#dce7f6">
+    <text x="33" y="35" font-size="18" font-weight="600">3/4</text>
+    <text x="33" y="148" font-size="16" fill="#a8bfd8">s</text>
+    <text x="33" y="203" font-size="22" font-weight="bold" fill="#ffcf76">A</text>
+    <text x="33" y="260" font-size="22" font-weight="bold" fill="#73eada">B</text>
+    <path d="M64 169H850" stroke="#53677e"/>
+    <path d="M64 196H850M64 253H850" stroke="#38506d" stroke-width="1.5"/>
+    <path d="M72 18V279" stroke="#425b79"/>
+    <path d="M137 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M202 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M267 18V279" stroke="#425b79"/>
+    <path d="M332 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M397 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M462 18V279" stroke="#425b79"/>
+    <path d="M527 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M592 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M657 18V279" stroke="#425b79"/>
+    <path d="M722 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M787 18V279" stroke="#213952" stroke-dasharray="3 5"/>
+    <path d="M852 18V279" stroke="#425b79"/>
+    <text x="98" y="92" font-size="18">C5</text>
+    <path d="M84 103h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="98" y="148" font-size="17" fill="#c1d2e6">0.0</text>
+    <path d="M98 158V196" stroke="#ffcf76" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="98" cy="196" r="13" fill="#ffcf76"/>
+    <text x="163" y="64" font-size="18">E5</text>
+    <path d="M149 75h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="163" y="148" font-size="17" fill="#c1d2e6">0.6</text>
+    <path d="M163 158V253" stroke="#73eada" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="163" cy="253" r="7" fill="#73eada"/>
+    <text x="228" y="43" font-size="18">G5</text>
+    <path d="M214 54h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="228" y="148" font-size="17" fill="#c1d2e6">1.2</text>
+    <text x="293" y="78" font-size="18">D5</text>
+    <path d="M279 89h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="293" y="148" font-size="17" fill="#c1d2e6">1.8</text>
+    <path d="M293 158V253" stroke="#73eada" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="293" cy="253" r="13" fill="#73eada"/>
+    <text x="358" y="57" font-size="18">F5</text>
+    <path d="M344 68h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="358" y="148" font-size="17" fill="#c1d2e6">2.4</text>
+    <path d="M358 158V196" stroke="#ffcf76" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="358" cy="196" r="7" fill="#ffcf76"/>
+    <text x="423" y="29" font-size="18">A5</text>
+    <path d="M409 40h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="423" y="148" font-size="17" fill="#c1d2e6">3.0</text>
+    <text x="488" y="92" font-size="18">C5</text>
+    <path d="M474 103h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="488" y="148" font-size="17" fill="#c1d2e6">3.6</text>
+    <path d="M488 158V196" stroke="#ffcf76" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="488" cy="196" r="13" fill="#ffcf76"/>
+    <text x="553" y="64" font-size="18">E5</text>
+    <path d="M539 75h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="553" y="148" font-size="17" fill="#c1d2e6">4.2</text>
+    <path d="M553 158V253" stroke="#73eada" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="553" cy="253" r="7" fill="#73eada"/>
+    <text x="618" y="43" font-size="18">G5</text>
+    <path d="M604 54h40" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="618" y="148" font-size="17" fill="#c1d2e6">4.8</text>
+    <text x="683" y="92" font-size="18">C5</text>
+    <path d="M669 103h174" stroke="#afc8e3" stroke-width="9" stroke-linecap="round"/>
+    <text x="683" y="148" font-size="17" fill="#c1d2e6">5.4</text>
+    <path d="M683 158V196" stroke="#ffcf76" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="683" cy="196" r="13" fill="#ffcf76"/>
+    <path d="M683 158V253" stroke="#73eada" stroke-width="2" stroke-opacity=".42"/>
+    <circle cx="683" cy="253" r="13" fill="#73eada"/>
+  </g>
+</svg>
