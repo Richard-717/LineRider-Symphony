@@ -1,20 +1,18 @@
 # LineRider Symphony
 
-简体中文 · [English](README.en.md)　｜　[双人轨道](examples/merry-go-round-of-life/track.json) · [AI 协作教程](docs/tutorial.md)
+[English](README.en.md) · [双人轨道](examples/merry-go-round-of-life/track.json) · [AI 制作教程](docs/tutorial.md)
 
-我和 AI 用 [Line Rider](https://www.linerider.com/) 给久石让的《人生的旋转木马》编了一支双人舞。
+我用 [Line Rider](https://www.linerider.com/) 把久石让的《人生的旋转木马》画成了两条可以滑行的轨道。
 
-**[下载完整影片 · 04:37](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4)**　[有声片段 · 12 秒](assets/coda.mp4)
+[下载完整视频（4:37）](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4) · [有声片段（12 秒）](assets/coda.mp4)
 
-![两架雪橇在夜空中交错，轮流落地，又各自绕过一个回环](assets/duet.webp)
+![《人生的旋转木马》00:59，两人交替落地](assets/duet.webp)
 
-*00:59　看这两跳。青色先落地，金色慢了 0.3 秒。下一跳，金色反过来领先了 0.2 秒。*
+这是我西方音乐鉴赏课的作业，用的是《哈尔的移动城堡》主题曲的钢琴独奏版。我最初的想法是让一个小人跟着旋律滑，另一个跟着伴奏滑。
 
-这是我给西方音乐鉴赏课交的作业。老师让我们结合乐谱，展示声音的运动轨迹和规律。我选了《哈尔的移动城堡》主题曲的钢琴独奏版。
+我对着谱子听，定好起跳和落地的时间，再让 AI 写程序画轨道。开头改了好几版，最后只留了个短跳，让小人在钢琴响起时刚好落地。
 
-片头有一秒钟，雪橇已经在滑，钢琴还没响。我把第一声留给金色雪橇落地的那一刻。九帧后，青色雪橇接住第二个音。谱上这两个音都由右手弹，我把它们分给了两个人。
-
-## 让三分半前的旋律再滑一次
+## 圆舞曲主题的再现
 
 第一次听到圆舞曲主题时，右手在一个降 B 上停了三拍。到了 **03:46**，熟悉的旋律又回来了。同样的三拍里，这次一连弹了六个音，一路往下走。
 

@@ -1,20 +1,18 @@
 # LineRider Symphony
 
-[简体中文](README.md) · English　|　[Track](examples/merry-go-round-of-life/track.json) · [AI walkthrough](docs/tutorial.en.md)
+[简体中文](README.md) · [Track file](examples/merry-go-round-of-life/track.json) · [Making a track with AI](docs/tutorial.en.md)
 
-I worked with AI to choreograph a [Line Rider](https://www.linerider.com/) duet to Joe Hisaishi’s *Merry-Go-Round of Life*.
+I turned Joe Hisaishi’s *Merry-Go-Round of Life* into two tracks you can ride in [Line Rider](https://www.linerider.com/).
 
-**[Film · 4:37](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4)** · [Watch 12 seconds with sound](assets/coda.mp4)
+[Download film (4:37)](https://github.com/Richard-717/LineRider-Symphony/releases/download/film-v1.0/Merry-Go-Round-of-Life.mp4) · [Clip with sound (0:12)](assets/coda.mp4)
 
-![Two sleds cross paths over the city, trade landings and glide through separate loops](assets/duet.webp)
+![The riders take turns landing at 00:59 in Merry-Go-Round of Life](assets/duet.webp)
 
-*00:59 · Teal lands 0.3 seconds before gold. One jump later, gold is 0.2 seconds ahead.*
+For my Western music appreciation class, I chose a solo piano arrangement of the theme from *Howl’s Moving Castle*. I wanted one rider to follow the melody and the other to follow the accompaniment.
 
-This was my project for a Western music appreciation class. Our teacher asked us to use a score to show how sound moves and what patterns it follows. I chose a solo piano arrangement of the theme from *Howl’s Moving Castle*.
+I listened with the score open and marked the notes where I wanted the riders to jump or land. AI helped me write the code to draw the tracks. After a few tries, I settled on a short hop at the start so the first rider lands just as the piano comes in.
 
-I gave the sleds a one-second head start. The piano comes in as the gold sled lands. Nine frames later, teal catches the second note. The pianist plays both notes with the right hand. I wanted the riders to share that line.
-
-## Two phrases, one staff
+## The return of the waltz theme
 
 The first time through the waltz theme, the right hand holds a B♭ for three beats. When the tune returns at **03:46**, six notes tumble down in the space of those same three beats.
 
