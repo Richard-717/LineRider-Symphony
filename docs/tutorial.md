@@ -1,6 +1,6 @@
 # 用自己的录音编一段 Line Rider 双人滑行
 
-[作品首页](../README.md) · [English](tutorial.en.md) · [练习页](duet.html) · [听 8.2 秒的示范](echo.mp4)
+[作品首页](../README.md) · [English](tutorial.en.md) · [练习页](duet.html) · [听 8.2 秒的示范](echo.mp4) · [用 Codex Skill 做](skill.md)
 
 先从四小节开始。旋律往上走三次，前两次由不同的人领舞。只改两行，就能听出两个人轮流领舞和一直由一个人带头有什么区别。
 

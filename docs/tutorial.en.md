@@ -1,6 +1,6 @@
 # Turn your recording into a Line Rider duet
 
-[Film and making-of notes](../README.en.md) · [简体中文](tutorial.md) · [Open the worksheet file](duet.html) · [Watch the 8.2-second example](echo.mp4)
+[Film and making-of notes](../README.en.md) · [简体中文](tutorial.md) · [Open the worksheet file](duet.html) · [Watch the 8.2-second example](echo.mp4) · [Use the Codex skill](skill.en.md)
 
 Start with four bars. You’ll hear three little climbs, with a different rider taking the lead on the second one. Change two entries and listen for the shift in who answers whom.
 
