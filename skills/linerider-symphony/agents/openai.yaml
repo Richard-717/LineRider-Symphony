@@ -1,0 +1,4 @@
+interface:
+  display_name: "Line Rider Symphony"
+  short_description: "把 MIDI 或录音编成双人滑行轨道，试听落点并逐帧检查动作"
+  default_prompt: "用 $linerider-symphony 给我做一段有声双人滑行，有音乐文件就取其中一句，没有就先试内置练习曲。"
