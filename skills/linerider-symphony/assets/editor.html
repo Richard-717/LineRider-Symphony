@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:">
+<title>LineRider Symphony · 试听与改轨</title>
+<style>
+:root {
+  --ink:#0d1a31; --stage:#162c4b; --gold:#ffcf76; --teal:#73eada; --text:#1c3049;
+  --quiet:#52677c; --hair:#c9d5e1; --paper:#f3f7fb; --accent:#174f88;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color:var(--text); background:var(--paper); font-size:16px; line-height:1.5;
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+button,select,textarea,input {font:inherit; color:inherit}
+button,select {cursor:pointer; border:1px solid var(--hair); background:white; border-radius:7px; min-height:40px; padding:6px 13px; font-size:14px; font-weight:560}
+button:hover {border-color:var(--accent); background:#e9f1fa}
+button:disabled {cursor:default; opacity:.46}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible {outline:3px solid #478df2;outline-offset:3px}
+h1 {font-size:clamp(22px,3vw,30px); font-weight:660; letter-spacing:-.45px}
+h2 {font-size:19px; font-weight:650}
+small,p {font-size:14px}
+.wrap {max-width:1060px; margin:auto; padding:0 28px}
+.flex {display:flex; flex-wrap:wrap; gap:9px; align-items:center}
+.between {justify-content:space-between}
+.top {color:#f8fbff; background:var(--ink); padding:15px 0 24px}
+.top button,.top select {background:#19304e; border-color:#40546e}
+.top button:hover,.top select:hover {background:#2b4566}
+.brand {font-size:15px; letter-spacing:.2px; font-weight:600}
+#lang {min-height:34px; font-size:13px}
+.track {padding:16px 0 11px}
+#source {color:#becfe5; font-size:14px; overflow-wrap:anywhere}
+#sourceGroup {flex:1; min-width:215px}
+#choose {background:#f5f9ff; color:var(--ink); border-color:#f5f9ff}
+#choose:hover {background:#ddeaff}
+#plots {position:relative; background:var(--stage); border-radius:9px; overflow:hidden; margin-top:6px}
+canvas {display:block; width:100%; height:211px; cursor:crosshair; touch-action:pan-y}
+canvas:focus-visible {outline-offset:-4px}
+#needle {pointer-events:none; position:absolute; top:0; bottom:0; width:1.5px; background:#fff}
+#needle:before {content:""; width:0; height:0; border:5px solid transparent; border-top:8px solid white; position:absolute; top:0; left:-4px}
+#scrub {margin:5px 0 9px; width:100%; cursor:pointer; accent-color:#b7d2f3; height:14px}
+#time {font-size:16px; min-width:115px; font-variant-numeric: tabular-nums}
+#frame {display:block; font-size:12px; color:#bdd2ed}
+#play {min-width:79px}
+#markA,#markB {color:var(--ink); min-width:86px; border:0; font-weight:650}
+#markA {background:var(--gold)}
+#markB {background:var(--teal)}
+#markA:hover,#markB:hover {filter:brightness(1.1)}
+#controls {gap:14px}
+#controls label {font-size:14px; cursor:pointer}
+#controls input {accent-color:var(--teal); width:16px;height:16px}
+#hint {margin-top:12px; color:#c6d5e8}
+.bottom {display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(26px,5vw,64px); padding-top:25px; padding-bottom:32px}
+section p {color:var(--quiet); margin:6px 0 12px; line-height:1.6}
+.link {background:none; border:none; color:var(--accent); min-height:30px; padding:3px 6px}
+#cues {background:white; resize:vertical; display:block; border:1px solid #afc4d8; width:100%; padding:10px 15px; border-radius:7px; font:15px/1.48 ui-monospace,SFMono-Regular,Consolas,monospace; min-height:134px; white-space:pre}
+#status {margin-top:8px; font-size:14px; line-height:1.55; padding-left:12px; border-left:3px solid #438b79; color:#285f55}
+#status.warn {border-color:#ad6618; color:#8c4604}
+#status.error {border-color:#b04333; color:#a32b21}
+#downloads {margin:15px 0 12px}
+#json {background:var(--accent); color:white; border:1px solid var(--accent)}
+#json:hover {background:#113c67}
+#report {display:block; font-variant-numeric:tabular-nums; font-size:14px; margin:8px 0; color:var(--quiet)}
+details {border-top:1px solid var(--hair); margin-top:12px; padding-top:9px}
+summary {color:var(--accent); cursor:pointer; font-size:14px; font-weight:600}
+#table {max-height:360px; overflow:auto; margin-top:6px}
+table {width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px; text-align:right}
+th {position:sticky; top:0; background:var(--paper); color:var(--quiet); font-weight:500}
+td,th {border-bottom:1px solid #dce4ec; padding:3px 5px}
+tr td:first-child,th:first-child {text-align:left}
+#notice {font-size:14px; color:var(--gold)}
+#notice:not(:empty) {padding:12px 0 0}
+@media(max-width:760px) {
+  .bottom {grid-template-columns:1fr; gap:20px; padding-top:20px}
+  .wrap {padding-left:17px; padding-right:17px}
+  .track {padding-top:12px}
+  .flex {gap:7px}
+  #controls {gap:10px}
+  .top {padding:12px 0 17px}
+  #time {min-width:91px; font-size:14px}
+  button,select {padding:6px 10px}
+  #markA,#markB {min-width:76px}
+  #sourceGroup {flex-basis:100%}
+  canvas {height:191px}
+  #hint {font-size:13px}
+  #cues {font-size:16px}
+  td,th {padding:3px 2px; font-size:13px}
+  #table .link {padding:3px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="wrap">
+  <div class="flex between">
+    <div class="flex brand">
+      <svg width="37" height="23" viewBox="0 0 37 23" fill="none" aria-hidden="true">
+        <path d="M1 3h10m8 5h17" stroke="#ffcf76" stroke-width="2.2"/><circle cx="19" cy="8" r="3" fill="#ffcf76"/>
+        <path d="M1 14h19m8 5h8" stroke="#73eada" stroke-width="2.2"/><circle cx="28" cy="19" r="3" fill="#73eada"/>
+      </svg>LineRider Symphony
+    </div>
+    <button id="lang">简体中文</button>
+  </div>
+  <div class="track flex between">
+    <div id="sourceGroup"><h1 data-key="title"></h1><div id="source"></div></div>
+    <div class="flex">
+      <button id="choose" data-key="choose"></button>
+      <input hidden type="file" accept="audio/*,.wav,.mp3,.m4a" id="file">
+      <button id="example" data-key="example"></button>
+    </div>
+  </div>
+  <div id="plots"><canvas id="plot" role="img"></canvas><div id="needle"></div></div>
+  <input id="scrub" type="range" min="0" max="7.2" value="0" step=".001">
+  <div id="controls" class="flex between">
+    <div class="flex">
+      <button id="play"></button>
+      <button id="back">−25 ms</button>
+      <button id="forward">+25 ms</button>
+      <div id="time"><output id="clock">0.000 s</output><span id="frame"></span></div>
+    </div>
+    <div class="flex">
+      <label class="flex"><input type="checkbox" id="clicks"><span data-key="clicks"></span></label>
+      <button id="markA" data-key="markA"></button>
+      <button id="markB" data-key="markB"></button>
+    </div>
+  </div>
+  <div id="notice" role="alert"></div>
+  <p id="hint" data-key="hint"></p>
+</div></div>
+<div class="wrap bottom">
+  <section>
+    <div class="flex between">
+      <h2 data-key="cueTitle"></h2>
+      <div class="flex"><button class="link" id="read" data-key="read"></button>
+      <input hidden id="csvFile" type="file" accept=".csv,.txt,text/plain,text/csv">
+      <button class="link" id="save" data-key="save"></button></div>
+    </div>
+    <p id="format" data-key="format"></p>
+    <textarea id="cues" rows="8" wrap="off" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="format status"></textarea>
+    <div id="status" role="status"></div>
+  </section>
+  <section>
+    <h2 data-key="outTitle"></h2>
+    <p data-key="explain"></p><p id="mode"></p>
+    <div id="downloads" class="flex">
+      <button id="json" data-key="json"></button>
+      <button id="wav" data-key="wav"></button>
+      <button id="audition" data-key="audition"></button>
+    </div>
+    <div id="report"></div>
+    <p data-key="next"></p>
+    <details><summary data-key="frames"></summary><div id="table"></div></details>
+    <details><summary data-key="how"></summary><p data-key="howText"></p></details>
+  </section>
+</div>
+<noscript>This worksheet needs JavaScript. 此练习页需要启用 JavaScript。</noscript>
+</main>
+<script id="geometry">
+/* INSERT_GEOMETRY */
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const take = /* INSERT_TAKE */ null;
+let zh = !/^en/i.test(navigator.language);
+const words = {
+  title:['双人滑行 · 落点编辑','Duet editor'],
+  choose:['打开录音','Open audio'], example:['还原本段','Restore take'],
+  exact:['当前轨道通过了本地模拟。两条曲线显示各自的滑行起伏。','Local simulation passed. The two curves show the measured motion.'],
+  saved:['内置例曲。曲线来自这条轨道已保存的模拟记录。','Built-in example. The curves come from the saved simulation of this track.'],
+  steps:['当前是水平练习轨，尚未验证物理。圆点是计划落点。','Unverified practice track. The dots indicate target landings.'],
+  audition:['带提示音试听','Audio with taps'],
+  changed:['改动后将导出水平练习轨。需要重新设计起伏时，保存 CSV 交给 Codex 复跑。','This edit exports a flat practice track. Save the CSV to run a new pass with ramps in Codex.'],
+  play:['▶ 播放','▶ Play'], pause:['Ⅱ 暂停','Ⅱ Pause'],
+  clicks:['试听落点','Hear cues'], markA:['标记 A','Mark A'], markB:['标记 B','Mark B'],
+  hint:['点波形定位，按 A 或 B 标记落点。试听时 A 是高提示音，B 是低提示音。录音只在本机处理。','Click the waveform to seek. Mark a landing with A or B. A is the higher tap, B the lower one. Audio stays on your device.'],
+  cueTitle:['落点表','Landing cues'], read:['导入 CSV','Load CSV'], save:['保存 CSV','Save CSV'],
+  format:['每行写「片段秒数,骑手,动作大小」。1 轻、2 中、3 重。','Clip seconds, rider and size. Use 1 for a light step, 2 for medium or 3 for an accent.'],
+  outTitle:['带到 Line Rider 里试跑','Try it in Line Rider'],
+  explain:['两份 WAV 都留了 1 秒助跑。剪视频用「配乐」，要听谁先落地就下载「带提示音试听」。','Both WAV files include a one-second run-in. Use the clean soundtrack for video and the version with taps for review.'],
+  json:['下载轨道','Get track JSON'], wav:['下载配乐','Soundtrack'],
+  next:['在 linerider.com 选 Load Track → Load From File，打开 duet.json。导出视频后，把 duet.wav 和视频的左边缘对齐。','On linerider.com choose Load Track → Load From File and open duet.json. Export your video, then line up its start with the start of duet.wav.'],
+  frames:['查看目标帧，点击时间定位','Check target frames and jump to a cue'],
+  how:['这两条线怎么读？','Reading the two lanes'],
+  howText:['上方是录音波形。下方是 A、B 各自的起伏和落点，两个高度分开显示。改表后变为练习轨示意，最终动作以试跑为准。每秒 40 帧，同一人相邻两跳至少间隔 40 帧。','The waveform shows your recording. A and B use separate height scales. After an edit the preview shows the planned steps. Check contacts in Line Rider. The track runs at 40 frames per second. Give each rider at least 40 frames between landings.'],
+  syntax:['第 {row} 行格式有误。照这样写 0.600,B,1，逗号用英文半角。','Check line {row}. Use decimal seconds, A or B and a size from 1 to 3, e.g. 0.600,B,1.'],
+  outside:['第 {row} 行超出录音范围。时间要小于 {duration} 秒。','Line {row} is past the audio. Use a time below {duration} s.'],
+  close:['第 {prev}、{row} 行都给了 {rider}，只隔 {gap} 帧。至少留 40 帧，试试换人或省掉一跳。','Lines {prev} and {row} give {rider} only {gap} frames between landings. Allow 40 or more. Swap riders or skip a note.'],
+  empty:['先听一句，选一个想落地的音。按 A 或 B 就能添加。','Listen for a note worth landing on. Press A or B to mark it.'],
+  good:['共 {n} 个落点。首个目标为第 {first} 帧，最后一个为第 {last} 帧。','{n} landings. First target at frame {first}, last at frame {last}.'],
+  wide:['两人高度相差较大。试跑时检查取景，或把几跳交给另一人。','The riders drift far apart. Check the camera or give a few landings to the other rider.'],
+  replace:['将替换当前落点。要保留改动，请先取消并保存 CSV。继续吗？','Replace your current cues? Cancel and save a CSV first to keep your edits.'],
+  audioError:['无法解码。请用浏览器支持的 WAV 或 MP3 重试。','Could not decode this file. Try a WAV or MP3 that plays in your browser.'],
+  limit:['请选择 10 分钟以内的单声道或立体声录音，文件不超过 150 MB。','Choose mono or stereo audio up to 10 minutes and 150 MB.'],
+  csvError:['请使用 UTF-8 编码的 CSV 文本，文件不超过 1 MB。','Use a UTF-8 CSV file under 1 MB.'],
+  loading:['正在读取录音…','Reading audio…'], track:['轨道','Track'], cue:['录音 / 秒','Source s'],
+  actor:['骑手','Rider'], drop:['大小','Size'], stamp:['Line Rider','Line Rider'], target:['目标帧','Frame'], time:['落地 / 秒','Landing s'],
+  wave:['录音波形及 A、B 计划落点','Waveform and planned landings for A and B'],
+  seek:['录音位置','Recording position'], zero:['先暂停并修正落点表。','Pause and fix the cue list first.'],
+  end:['已经到结尾，请先往回移。','End of recording. Move back first.'],
+  failed:['导出失败。请试试较短的片段。','Export failed. Try a shorter excerpt.']
+};
+const say = (key, args={}) => words[key][zh?0:1].replace(/\{(\w+)\}/g, (_,k)=>args[k]);
+let isDemo=true, audioName='', samples=[], rate=48000, duration=0;
+let plan, pos=0, playing=false, player, ctx, startClock, raf, peaks, view=0, span=0, modified=false;
+const plot=$('plot'), field=$('cues');
+const fixed = n => n.toFixed(3);
+const precise = n => (Math.round(n*1e6)/1e6).toString();
+function trackClock(frame) {
+  const pad = n => String(n).padStart(2,'0');
+  return Math.floor(frame/(60*FPS))+':'+pad(Math.floor(frame/FPS)%60)+':'+pad(frame%FPS);
+}
+function unedited() {return isDemo && field.value.trim()===take.csv.trim()}
+function demo() {
+  pause();
+  const bytes=atob(take.pcm), frameCount=bytes.length/(take.channels*2);
+  isDemo=true; rate=take.rate; duration=frameCount/rate;
+  samples=Array.from({length:take.channels},()=>new Float32Array(frameCount));
+  for(let i=0,k=0;i<frameCount;i++) for(const ch of samples) {
+    const s=bytes.charCodeAt(k++) | bytes.charCodeAt(k++)<<8;
+    ch[i]=(s>=32768?s-65536:s)/32768;
+  }
+  field.value=take.csv.trim();
+  prepare();
+}
+function prepare() {
+  pos=0; view=0; modified=false;
+  $('notice').textContent='';
+  $('scrub').max=duration;
+  // One peak per millisecond keeps redraws cheap even on long recordings.
+  peaks=new Float32Array(Math.ceil(duration*1000)+1);
+  for(const channel of samples) {
+    for(let i=0;i<channel.length;i++) {
+      const k=Math.floor(i*1000/rate);
+      peaks[k]=Math.max(peaks[k],Math.abs(channel[i]));
+    }
+  }
+  translate();
+}
+function translate() {
+  document.documentElement.lang=zh?'zh-CN':'en';
+  $('lang').textContent=zh?'English':'简体中文';
+  $('source').textContent=(isDemo?take.name+'  ·  '+(zh?'原文件起点 ':'Starts at ')+fixed(take.from)+' s':audioName)+' · '+fixed(duration)+' s';
+  for(const e of document.querySelectorAll('[data-key]')) e.textContent=say(e.dataset.key);
+  for(const [el,key] of [[plot,'wave'],[field,'cueTitle'],[$('scrub'),'seek']]) el.setAttribute('aria-label',say(key));
+  $('play').textContent=say(playing?'pause':'play');
+  $('notice').textContent='';
+  update();
+}
+function update() {
+  plan=parseCues(field.value,duration);
+  $('mode').textContent=say(!unedited()?'changed':!take.trace?'steps':take.physics==='recorded'?'saved':'exact');
+  const ok=!plan.error;
+  $('json').disabled=$('wav').disabled=$('audition').disabled=!ok;
+  $('save').disabled=!field.value.trim();
+  $('report').textContent=ok?say('track')+'  '+fixed(plan.end/FPS)+' s   ·   40 fps':'';
+  $('status').className=ok?(plan.spread>210?'warn':''):(plan.error==='empty'?'':'error');
+  $('status').textContent=ok?say('good',{n:plan.entries.length,first:plan.entries[0].frame,last:plan.entries.at(-1).frame})+
+    (plan.spread>210?' '+say('wide'):''):say(plan.error,{...plan,duration:fixed(duration)});
+  $('table').replaceChildren();
+  if(ok) {
+    const table=document.createElement('table');
+    const header=table.createTHead().insertRow();
+    for(const key of ['cue','actor','drop','target','stamp','time']) {
+      const th=document.createElement('th'); th.textContent=say(key); header.append(th);
+    }
+    const body=table.createTBody();
+    for(const e of plan.entries) {
+      const row=body.insertRow(), b=document.createElement('button');
+      b.className='link'; b.textContent=precise(e.t);
+      b.onclick=()=>{pause(); seek(e.t)};
+      row.insertCell().append(b);
+      for(const val of [e.rider,e.size,e.frame,trackClock(e.frame),fixed(e.frame/FPS)]) row.insertCell().textContent=val;
+    }
+    $('table').append(table);
+  }
+  paint(); display();
+}
+function paint() {
+  const scale=Math.min(2,window.devicePixelRatio || 1);
+  const w=plot.clientWidth, h=plot.clientHeight;
+  if(!w || !h) return;
+  plot.width=w*scale; plot.height=h*scale;
+  const g=plot.getContext('2d'); g.scale(scale,scale);
+  const width=w-54;
+  span=Math.min(duration,w<520?8:14);
+  view=Math.max(0,Math.min(duration-span,view));
+  const x=t=>36+(t-view)/span*width;
+  const wave=h*.33, magnitude=h*.19;
+  g.font='12px system-ui'; g.textAlign='center';
+  const ticks=[.02,.05,.1,.25,.5,1,2,5].find(n=>n*width/span>42) || 5;
+  for(let i=Math.ceil(view/ticks); i*ticks<=view+span+.0001; i++) {
+    const px=x(i*ticks);
+    g.fillStyle='#2a4360'; g.fillRect(px,23,1,h-36);
+    g.fillStyle='#b5c8e1'; g.fillText(String(+((i*ticks).toFixed(2))),px,16);
+  }
+  g.fillStyle='#9cb7d8';
+  for(let k=0;k<width;k++){
+    let peak=0;
+    const p=Math.floor(1000*(view+span*k/width)), end=Math.ceil(1000*(view+span*(k+1)/width));
+    for(let j=p; j<end; j++) peak=Math.max(peak,peaks[j]||0);
+    const dy=Math.max(.5,Math.min(1,peak*1.45)*magnitude);
+    g.fillRect(36+k,wave-dy,1,dy*2);
+  }
+  for (const [lane,rider] of ['A','B'].entries()) {
+    const y=h*(lane ? .86 : .64), color=lane?'#73eada':'#ffcf76';
+    g.fillStyle=color; g.font='bold 14px system-ui'; g.fillText(rider,17,y+5);
+    let left=36;
+    if(unedited() && take.trace) {
+      const ys=take.trace[lane], min=Math.min(...ys), max=Math.max(...ys);
+      const mid=(min+max)*.5, gain=Math.min(.95,.142*h/Math.max(1,max-min));
+      const yy=f=>y+(ys[f]-mid)*gain;
+      g.save(); g.beginPath(); g.rect(28,0,w-38,h); g.clip();
+      g.strokeStyle=color; g.lineWidth=2; g.beginPath();
+      for(let f=Math.max(0,frameAt(view)-1); f<Math.min(ys.length,frameAt(view+span)+2); f++)
+        g.lineTo(x((f-LEAD)/FPS),yy(f));
+      g.stroke();
+      for(const e of plan.entries) if(e.rider===rider) {
+        const px=x((e.frame-LEAD)/FPS);
+        g.beginPath(); g.arc(px,yy(e.frame),2.8+e.size,0,Math.PI*2); g.fill();
+      }
+      g.restore();
+      continue;
+    }
+    g.strokeStyle=color; g.lineWidth=2;
+    g.save(); g.beginPath(); g.rect(28,0,w-35,h); g.clip();
+    for(const e of plan.entries||[]) {
+      if(e.rider!==rider) continue;
+      const t=(e.frame-LEAD)/FPS;
+      if (t<view || t>view+span+.3) continue;
+      const px=x(t), lip=x(t-LEVELS[e.size][0]/FPS);
+      g.beginPath(); g.moveTo(left,y); g.lineTo(Math.max(left,lip),y); g.stroke();
+      g.save(); g.globalAlpha=.5; g.setLineDash([2.5,3.5]);
+      g.beginPath(); g.moveTo(lip,y); g.quadraticCurveTo((lip+px)/2,y,px,y+e.size*3); g.stroke();
+      g.restore();
+      g.beginPath(); g.arc(px,y+e.size*3,2.6+e.size,0,Math.PI*2); g.fill();
+      g.beginPath(); g.moveTo(px,y+e.size*3); g.lineTo(px+8,y+e.size*3);
+      g.lineTo(px+16,y); g.stroke(); left=px+16;
+    }
+    if(left<w-18) g.fillRect(left,y-1,w-18-left,2);
+    g.restore();
+  }
+}
+function display() {
+  if(pos<view || pos>view+span) {view=Math.max(0,pos-span*.18); paint()}
+  $('needle').style.left=(36+(plot.clientWidth-54)*(pos-view)/span)+'px';
+  $('scrub').value=pos; $('clock').textContent=fixed(pos)+' s';
+  $('frame').textContent=(zh?'目标帧 ':'Frame ')+frameAt(pos);
+}
+function seek(t) {
+  pos=Math.min(duration,Math.max(0,t));
+  display();
+}
+function now() {return playing?Math.min(duration,ctx.currentTime-startClock):pos}
+function pause() {
+  if(!playing) return;
+  pos=now(); playing=false; cancelAnimationFrame(raf);
+  player.onended=null; player.stop(); player.disconnect();
+  $('play').textContent=say('play'); display();
+}
+async function openAudio() {
+  ctx ||= new AudioContext();
+  if(ctx.state!=='running') await ctx.resume();
+}
+function withTaps(src) {
+  const out=Float32Array.from(src,x=>x*.74);
+  for(const e of plan.entries||[]) {
+    const start=Math.round((e.frame-LEAD)*rate/FPS);
+    for(let n=0;n<rate*.086 && start+n<out.length;n++) {
+      const t=n/rate, p=2*Math.PI*(e.rider==='A'?1540:660)*t;
+      out[start+n]+= (.30+.035*e.size)*(Math.sin(p)+.36*Math.sin(2.4*p))*Math.exp(-t*52)*Math.min(1,n/(rate*.001));
+    }
+  }
+  return out;
+}
+async function play() {
+  if(playing) {pause(); return}
+  try {
+    await openAudio();
+    if(playing) return;
+    if(pos>=duration-.001) seek(0);
+    const data=ctx.createBuffer(samples.length,samples[0].length,rate);
+    samples.forEach((src,i)=>data.getChannelData(i).set($('clicks').checked?withTaps(src):src));
+    player=ctx.createBufferSource(); player.buffer=data; player.connect(ctx.destination);
+    player.onended=()=>{playing=false; cancelAnimationFrame(raf); seek(duration); $('play').textContent=say('play')};
+    startClock=ctx.currentTime-pos;
+    player.start(0,pos); playing=true; $('play').textContent=say('pause');
+    function tick() {pos=now();display();raf=requestAnimationFrame(tick)}
+    tick();
+  } catch { $('notice').textContent=say('audioError') }
+}
+function mark(rider) {
+  const t=now();
+  if(Number(precise(t))>=duration) { $('notice').textContent=say('end'); return }
+  if(plan.error && plan.error!=='empty') {pause(); $('notice').textContent=say('zero');return}
+  $('notice').textContent='';
+  field.value=(field.value.trim()?field.value.trim()+'\n':'')+precise(t)+','+rider+',2';
+  field.scrollTop=field.scrollHeight;
+  modified=true; update();
+  if(plan.error) {pause(); $('notice').textContent=$('status').textContent}
+}
+function saveFile(name, data, type) {
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([data],{type})); link.download=name;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function wav(channels, hz, frames) {
+  const n=channels.length, offset=Math.round(hz*LEAD/FPS);
+  const length=2*n*Math.ceil(hz*frames/FPS);
+  const buffer=new ArrayBuffer(44+length), view=new DataView(buffer);
+  const label=(k,s)=>[...s].forEach((c,i)=>view.setUint8(k+i,c.charCodeAt(0)));
+  const u16=(k,v)=>view.setUint16(k,v,true), u32=(k,v)=>view.setUint32(k,v,true);
+  label(0,'RIFF'); u32(4,36+length); label(8,'WAVEfmt '); u32(16,16);
+  u16(20,1); u16(22,n); u32(24,hz); u32(28,hz*n*2); u16(32,2*n); u16(34,16);
+  label(36,'data'); u32(40,length);
+  channels.forEach((a,c)=>{
+    for(let i=0;i<a.length;i++) {
+      const s=Math.min(1,Math.max(-1,a[i]));
+      view.setInt16(44+2*((i+offset)*n+c),Math.min(32767,Math.round(s*32768)),true);
+    }
+  });
+  return buffer;
+}
+function replaceOK() {return !modified || confirm(say('replace'))}
+$('lang').onclick=()=>{zh=!zh; translate()};
+$('play').onclick=play;
+$('clicks').onchange=()=>{if(playing){pause();play()}};
+$('scrub').oninput=e=>{const t=+e.target.value;pause();seek(t)};
+plot.onclick=e=>{
+  pause(); const x=e.clientX-plot.getBoundingClientRect().left;
+  seek(view+span*Math.min(1,Math.max(0,(x-36)/(plot.clientWidth-54))));
+};
+$('back').onclick=()=>{pause();seek(pos-1/FPS)};
+$('forward').onclick=()=>{pause();seek(pos+1/FPS)};
+$('markA').onclick=()=>mark('A');
+$('markB').onclick=()=>mark('B');
+document.addEventListener('keydown',e=>{
+  if($('play').disabled||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target===field) return;
+  if(['a','b'].includes(e.key.toLowerCase())) {e.preventDefault();mark(e.key.toUpperCase())}
+  if(e.code==='Space' && e.target===document.body) {e.preventDefault();play()}
+});
+field.oninput=()=>{pause(); $('notice').textContent=''; modified=true; update()};
+$('choose').onclick=()=>{pause(); $('file').click()};
+$('example').onclick=()=>{pause(); if(replaceOK()) demo()};
+$('file').onchange=async e=>{
+  const file=e.target.files[0]; e.target.value='';
+  if(!file || !replaceOK()) return;
+  if(file.size>150000000){$('notice').textContent=say('limit');return}
+  $('notice').textContent=say('loading');
+  for(const el of document.querySelectorAll('button,textarea,input')) el.disabled=true;
+  try {
+    await openAudio();
+    const data=await ctx.decodeAudioData(await file.arrayBuffer());
+    if(data.duration>600 || data.numberOfChannels>2){$('notice').textContent=say('limit');return}
+    pause(); audioName=file.name; isDemo=false;
+    rate=data.sampleRate; duration=data.duration;
+    samples=Array.from({length:data.numberOfChannels},(_,i)=>data.getChannelData(i));
+    field.value=''; prepare();
+  } catch { $('notice').textContent=say('audioError') }
+  finally {for(const el of document.querySelectorAll('button,textarea,input')) el.disabled=false; update()}
+};
+$('read').onclick=()=>{pause(); $('csvFile').click()};
+$('csvFile').onchange=async e=>{
+  const file=e.target.files[0]; e.target.value='';
+  if(!file || !replaceOK()) return;
+  if(file.size>1000000) {$('notice').textContent=say('csvError'); return}
+  try {
+    const input=await file.text(), result=parseCues(input,duration);
+    if(result.error) {$('notice').textContent=say(result.error,{...result,duration:fixed(duration)});return}
+    $('notice').textContent='';field.value=input.trim(); modified=true; update();
+  } catch {$('notice').textContent=say('csvError')}
+};
+$('save').onclick=()=>saveFile('cues.csv',field.value.trim()+'\n','text/csv;charset=utf-8');
+$('json').onclick=()=>saveFile('duet.json',JSON.stringify(unedited()?take.track:makeTrack(plan)),'application/json');
+$('audition').onclick=()=>{
+  try {saveFile('audition.wav',wav(samples.map(withTaps),rate,plan.end),'audio/wav')}
+  catch {$('notice').textContent=say('failed')}
+};
+$('wav').onclick=()=>{
+  try {saveFile('duet.wav',wav(samples,rate,plan.end),'audio/wav')}
+  catch {$('notice').textContent=say('failed')}
+};
+window.addEventListener('resize',()=>{paint();display()});
+demo();
+</script>
+</body>
+</html>
