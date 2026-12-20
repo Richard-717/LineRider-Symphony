@@ -1,6 +1,6 @@
 # LineRider Symphony
 
-[简体中文](README.md) · [Track file](examples/merry-go-round-of-life/track.json) · [Making a track with AI](docs/tutorial.en.md)
+[简体中文](README.md) · [Track file](examples/merry-go-round-of-life/track.json) · [Making a track with AI](docs/tutorial.en.md) · [Codex skill](docs/skill.en.md)
 
 I turned Joe Hisaishi’s *Merry-Go-Round of Life* into two tracks you can ride in [Line Rider](https://www.linerider.com/).
 
@@ -44,6 +44,7 @@ AI helped me write code to generate slopes and test them in Line Rider’s physi
 
 Both riders travel the full length of the piece in one continuous simulation. I used the simulation and the score to render the camera moves, the night sky and the animated notation separately. Import the [track file](examples/merry-go-round-of-life/track.json) into Line Rider to see the choreography on its own.
 
+- [Try the Codex skill](docs/skill.en.md) · I turned the steps I used to read the score, draw the rails and test each jump into a skill. Watch the [13.8-second duet it made for *Swallows*](docs/swallows.mp4).
 - [Build the first jump with AI](docs/tutorial.en.md) · Move one rail to land a frame earlier or later.
 - [Render a two-second preview](docs/preview.md) · Start with 80 recorded frames. Simulating edits requires a compatible local engine.
 - [Read the flight chart](assets/flights.svg) · Look for overlapping flights to see when both riders are in the air.
@@ -52,6 +53,6 @@ Piano transcription and MIDI by musescore_guyze, via [Ichigo’s Sheet Music](ht
 
 ## License
 
-The original code in this project, including the code in `src/` and `tests/`, is available under the [MIT License](LICENSE). Keep the copyright and permission notices in all copies or substantial portions of the software.
+The original code in this project, including the code in `src/`, `tests/` and `skills/`, is available under the [MIT License](LICENSE). Keep the copyright and permission notices in all copies or substantial portions of the software.
 
 This MIT license excludes music, recordings, sheet music, the full film, clips, animations and other visual assets, example tracks and motion data. The Line Rider engine and other third-party materials remain the property of their respective rights holders. Check the applicable permissions before reusing these materials.

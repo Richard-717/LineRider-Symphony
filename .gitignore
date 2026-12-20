@@ -6,3 +6,11 @@ beam*.json
 .DS_Store
 node_modules/
 overview.svg
+
+# Keep machine-specific settings and the third-party engine out of the skill.
+engine.local
+site-main.js
+__pycache__/
+!skills/linerider-symphony/assets/swallows.mid
+!docs/swallows.mp4
+!docs/swallows-alt.mp4

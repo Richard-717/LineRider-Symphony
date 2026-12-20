@@ -1,6 +1,6 @@
 # LineRider Symphony
 
-[English](README.en.md) · [双人轨道](examples/merry-go-round-of-life/track.json) · [AI 制作教程](docs/tutorial.md)
+[English](README.en.md) · [双人轨道](examples/merry-go-round-of-life/track.json) · [AI 制作教程](docs/tutorial.md) · [Codex Skill](docs/skill.md)
 
 我用 [Line Rider](https://www.linerider.com/) 把久石让的《人生的旋转木马》画成了两条可以滑行的轨道。
 
@@ -44,6 +44,7 @@ AI 帮我写程序，让 Line Rider 的物理引擎试跑不同的轨道。改�
 
 两架雪橇在同一份[双人轨道](examples/merry-go-round-of-life/track.json)里跑完全曲。把它导入 Line Rider 就能单看动作。夜景、运镜和动态五线谱是后期根据模拟结果和乐谱另外渲染的。
 
+- [用 Codex 编排自己的曲子](docs/skill.md) · 我把读谱、画轨和试跑的流程做成了一个 Skill。可以先看它做的[《归燕》](docs/swallows.mp4)。
 - [跟着教程做第一跳](docs/tutorial.md) · 挪一挪接落线，让雪橇提前或推迟一帧落地。
 - [渲染两秒样片](docs/preview.md) · 仓库附有前 80 帧的动作数据。改轨后重新模拟需要另备兼容的物理引擎。
 - [查看全曲腾空时间图](assets/flights.svg) · 每行 28 秒，两种颜色重叠的时间里，两人都在空中。
@@ -52,6 +53,6 @@ AI 帮我写程序，让 Line Rider 的物理引擎试跑不同的轨道。改�
 
 ## 许可证
 
-本项目的原创代码（包括 `src/` 和 `tests/` 下的代码）采用 [MIT 许可证](LICENSE)。分发代码或其实质性部分时，请保留版权声明和许可声明。
+本项目的原创代码（包括 `src/`、`tests/` 和 `skills/` 下的代码）采用 [MIT 许可证](LICENSE)。分发代码或其实质性部分时，请保留版权声明和许可声明。
 
 音乐、录音、乐谱、完整影片、视频片段、动图及其他视觉素材、示例轨道与动作数据均不在本次 MIT 授权范围内。Line Rider 引擎及其他第三方内容的权利归各自权利人所有。使用这些内容前，请另行确认授权。
